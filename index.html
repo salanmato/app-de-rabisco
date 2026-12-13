@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Canvas infinito</title>
-<meta name="claude:search" content="App de desenho digital com canvas infinito no navegador. Você desenha à mão livre com pincéis sensíveis à pressão da caneta (caneta, nanquim, redondo, redondo macio, opacidade, lápis, marcador, pena, aerógrafo, carvão), organiza o trabalho em camadas, seleciona e move traços, apaga com borracha, escolhe cor e espessura, e navega com pan e zoom sem limites. Parece um caderno de esboços digital de folha branca com grade de pontos e uma barra de ferramentas flutuante.">
+<meta name="claude:search" content="App de desenho digital com canvas infinito no navegador, com painéis pretos de bordas retas e cores neon. Você desenha à mão livre com pincéis sensíveis à pressão da caneta (caneta, nanquim, redondo, redondo macio, opacidade, lápis, marcador, pena, aerógrafo, carvão), organiza o trabalho em camadas, seleciona e move traços, apaga com borracha, escolhe cor e espessura, e navega com pan e zoom sem limites. Parece um caderno de esboços digital de folha branca com grade de pontos e uma barra de ferramentas flutuante.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Oxanium:wght@300..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--panel:light-dark(#ffffff,#1c1f23);--ink:light-dark(#121416,#eef0f2);--muted:light-dark(#5d646b,#9aa3ab);--line:light-dark(#d5dbe0,#33383e);--hover:light-dark(#eef1f4,#2a2f35);--accent:#e8251a;--paper:#ffffff}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--yellow:#e8de28;--green:#3fff24;--red:#ff2727;--blue:#277aff;--pink:#e548c7;--black:#000000;--white:#e3eaec;--panel:#000000;--ink:#e3eaec;--muted:#9da6a9;--line:#2b2f31;--hover:#16191a;--accent:#3fff24;--paper:#ffffff}
+
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
-body{background:var(--paper);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{background:var(--paper);color:var(--ink);font:15px/1.4 Oxanium,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #bg{background:var(--paper)}
 #ov{pointer-events:none}
@@ -21,7 +21,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 #files{left:12px;bottom:76px;width:min(360px,calc(100vw - 24px));flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px 14px;z-index:4;max-height:calc(100vh - var(--tb,76px) - 84px);overflow:hidden}
 #files[hidden]{display:none}
 #files>*{flex:none}
-#files header{display:flex;justify-content:space-between;align-items:center;font:600 18px 'Inter Tight',sans-serif}
+#files header{display:flex;justify-content:space-between;align-items:center;font:600 18px Oxanium,sans-serif}
 #flist{flex:1 1 auto;overflow-y:auto;display:grid;gap:4px;align-content:start;min-height:60px}
 .fi{display:flex;gap:10px;padding:6px;border-radius:10px;cursor:pointer;align-items:flex-start}
 .fi:hover{background:var(--hover)}
@@ -40,7 +40,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 #fuse,.fnote{margin:0;font-size:12px;color:var(--muted)}
 #fusebar{height:100%;width:0;background:var(--ink)}
 #xdlg>*{flex:none}
-#xdlg header{display:flex;justify-content:space-between;align-items:center;font:600 18px 'Inter Tight',sans-serif}
+#xdlg header{display:flex;justify-content:space-between;align-items:center;font:600 18px Oxanium,sans-serif}
 .xrow{display:grid;gap:4px;font-size:13px;color:var(--muted)}
 .xrow[hidden]{display:none}
 .seg{display:flex;background:var(--hover);border-radius:10px;padding:3px;gap:2px}
@@ -57,7 +57,7 @@ button.primary:hover{background:var(--ink);opacity:.9}
 #brushes[hidden]{display:none}
 #brushes{gap:0;padding:4px 6px 8px;width:212px}
 #blist{display:grid;gap:1px}
-#blist h2{font:600 12px 'Inter Tight',sans-serif;color:var(--muted);margin:8px 8px 2px}
+#blist h2{font:600 12px Oxanium,sans-serif;color:var(--muted);margin:8px 8px 2px}
 #brushes button{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:6px;height:36px;padding:0 6px 0 10px;font-size:13px;width:100%;text-align:left}
 #brushes canvas{width:88px;height:26px;position:static;pointer-events:none;flex:none}
 #pcurve{position:static}
@@ -93,7 +93,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 #sv{height:170px}#hue{height:16px;border-radius:8px}
 .crow{display:flex;align-items:center;gap:8px}
 #cprev{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);flex:none}
-#hex{flex:1;font:500 16px Inter,sans-serif;height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--panel);color:var(--ink);text-transform:lowercase;-webkit-user-select:text;user-select:text}
+#hex{flex:1;font:500 16px Oxanium,sans-serif;height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--panel);color:var(--ink);text-transform:lowercase;-webkit-user-select:text;user-select:text}
 .clabel{font-size:12px;color:var(--muted);margin-bottom:-4px}
 #recent{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
 .rc{min-width:0;height:24px;padding:0;border-radius:6px;border:1px solid var(--line)}
@@ -103,10 +103,10 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 #color::-moz-color-swatch{border-radius:50%;border:2px solid var(--line)}
 .size{flex:none;white-space:nowrap;display:flex;align-items:center;gap:8px;padding:0 8px;height:44px}
 .size input{width:110px;accent-color:var(--ink)}
-#sizeval{font:600 13px 'Inter Tight',sans-serif;width:26px;text-align:right;color:var(--muted)}
-#zl{font:600 14px 'Inter Tight',sans-serif;min-width:64px}
+#sizeval{font:600 13px Oxanium,sans-serif;width:26px;text-align:right;color:var(--muted)}
+#zl{font:600 14px Oxanium,sans-serif;min-width:64px}
 #help{position:fixed;left:12px;bottom:76px;max-height:calc(100vh - 160px);overflow-y:auto;z-index:2;width:min(320px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 6px 24px rgb(0 0 0/.12);font-size:14px}
-#help h1{font:600 20px/1.1 'Inter Tight',sans-serif;margin:0 0 10px}
+#help h1{font:600 20px/1.1 Oxanium,sans-serif;margin:0 0 10px}
 #help ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
 #help li{display:flex;justify-content:space-between;gap:12px}
 #help li span:last-child{color:var(--muted);text-align:right}
@@ -116,7 +116,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 
 #layers{top:var(--tb,76px);right:12px;width:240px;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;max-height:calc(100vh - var(--tb,76px) - 84px)}
 #layers[hidden]{display:none}
-#layers header{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 4px 14px;font:600 15px 'Inter Tight',sans-serif}
+#layers header{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 4px 14px;font:600 15px Oxanium,sans-serif}
 #llist{overflow-y:auto;padding:0 6px;display:grid;gap:2px}
 .lr{display:flex;align-items:center;gap:2px;border-radius:10px;padding-right:8px;cursor:pointer}
 .lr:hover{background:var(--hover)}
@@ -136,6 +136,62 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 @media(max-width:640px){#layers{width:210px;max-height:calc(100vh - 230px)}}
 @media(max-width:640px){.size input{width:72px}#tools{gap:2px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- look from the salanmato portfolio: black panels, neon section colors, Oxanium + Gruppo ---- */
+.bar{border-radius:0;border:2px solid var(--black);box-shadow:5px 5px 0 var(--sh,var(--green))}
+button{border-radius:0;transition:transform 100ms ease-out,background 100ms}
+button:hover{background:var(--hover);transform:scale(1.06)}
+button:disabled:hover{transform:none}
+button[aria-pressed=true]{background:var(--sh,var(--green));color:var(--black)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+#tools{--sh:var(--green)}
+#hist{--sh:var(--yellow)}
+#zoom{--sh:var(--blue)}
+#selbar{--sh:var(--blue)}
+#layers{--sh:var(--blue)}
+#brushes{--sh:var(--pink)}
+#picker{--sh:var(--yellow)}
+#files{--sh:var(--yellow)}
+#xdlg{--sh:var(--red)}
+#help{--sh:var(--green);border-radius:0;border:2px solid var(--black);box-shadow:5px 5px 0 var(--green)}
+#layers header,#files header,#xdlg header{font-family:Oxanium,sans-serif;font-weight:700;letter-spacing:.02em}
+#layers header{background:var(--blue);color:var(--white);margin:0 0 6px;padding:8px 6px 8px 14px}
+#layers header button:hover{background:#0005}
+#files header,#xdlg header{margin:-12px -14px 0;padding:8px 8px 8px 14px}
+#files header{background:var(--yellow);color:var(--black)}
+#xdlg header{background:var(--red);color:var(--white)}
+#files header button:hover,#xdlg header button:hover{background:#0003}
+#blist h2{font-family:Oxanium,sans-serif;font-weight:700;color:var(--pink);text-transform:lowercase;font-size:13px}
+.lr{border-radius:0}
+.lr.on{background:var(--blue);color:var(--white)}
+.lr input,.fm input,#hex{border-radius:0;background:#0d0f10;border-color:var(--line)}
+#brushes button[aria-pressed=true]{background:var(--pink);color:var(--black);box-shadow:none}
+#blist canvas{background:var(--paper)}#pcurve{background:none}
+#help h1{font-family:Oxanium,sans-serif;font-weight:700;color:var(--green)}
+#help p,.fnote,#fuse,#xinfo,#xmsg,.prow.small{font-family:Gruppo,sans-serif;font-size:15px;color:var(--muted)}
+.seg{border-radius:0;background:var(--hover)}
+.seg button[aria-pressed=true]{background:var(--sh);color:var(--black);box-shadow:none}
+button.primary{background:var(--sh,var(--green));color:var(--black);font-family:Oxanium,sans-serif;font-weight:700;letter-spacing:.03em}
+button.primary:hover{background:var(--sh,var(--green));opacity:1}
+.fi{border-radius:0}
+.fi.on{box-shadow:inset 0 0 0 2px var(--yellow)}
+.th,.rc,#cprev,#sv,#hue,#ximg{border-radius:0}
+.ptrack{border-radius:0}
+#pmeter{background:var(--pink)}
+#fusebar{background:var(--yellow)}
+#cdot{border-color:var(--white);box-shadow:inset 0 0 0 2px var(--black)}
+.sep{background:var(--line)}
+#zl{font-family:Oxanium,sans-serif;font-weight:700}
+#sizeval,#lop,#pval{font-family:Oxanium,sans-serif}
+input[type=range]{accent-color:var(--green)}
+#layers input[type=range]{accent-color:var(--blue)}
+#brushes input[type=range]{accent-color:var(--pink)}
+.fa .danger{background:var(--red);color:var(--white)}
+#fwarn{color:var(--red);font-weight:600}
+@media(prefers-reduced-motion:reduce){button:hover{transform:none}}
+input[type=file]{font:14px Oxanium,sans-serif;color:var(--muted)}
+input[type=file]::file-selector-button{font:600 13px Oxanium,sans-serif;background:var(--black);color:var(--red);border:2px solid var(--red);border-radius:0;padding:6px 12px;margin-right:10px;cursor:pointer}
+input[type=file]::file-selector-button:hover{background:var(--red);color:var(--black)}
 </style>
 </head>
 <body>
@@ -301,7 +357,7 @@ const ink = x => x.t === 'b' || x.t === 'g';      // 'e' = eraser stroke, 'x' = 
 let cutBase = null, cutPolys = null;              // lasso cut not yet committed: the doc before it
 const cache = new Map();                    // layer id -> {cv, c, strokes, key}
 
-let recent = ['#121416', '#e8251a', '#ff8a00', '#f5c400', '#1fa463', '#1a73e8', '#7b3fe4', '#ffffff'];
+let recent = ['#121416', '#e8251a', '#ff8a00', '#f5c400', '#1fa463', '#277aff', '#7b3fe4', '#ffffff'];
 let picking = false;
 
 /* ---------- persistence: settings + several drawings ("files") in localStorage ---------- */
@@ -661,16 +717,16 @@ function drawOverlay() {
   c.lineWidth = 1;
   if (marquee) {
     const [x0, y0] = toScreen(marquee[0], marquee[1]), [x1, y1] = toScreen(marquee[2], marquee[3]);
-    c.fillStyle = 'rgba(26,115,232,.08)'; c.fillRect(x0, y0, x1 - x0, y1 - y0);
-    c.setLineDash([5, 4]); c.strokeStyle = '#1a73e8'; c.strokeRect(x0 + .5, y0 + .5, x1 - x0, y1 - y0); c.setLineDash([]);
+    c.fillStyle = 'rgba(39,122,255,.08)'; c.fillRect(x0, y0, x1 - x0, y1 - y0);
+    c.setLineDash([5, 4]); c.strokeStyle = '#277aff'; c.strokeRect(x0 + .5, y0 + .5, x1 - x0, y1 - y0); c.setLineDash([]);
   }
   if (lasso && lasso.p.length > 2) {
     c.beginPath();
     for (let i = 0; i < lasso.p.length; i += 2) { const [x, y] = toScreen(lasso.p[i], lasso.p[i + 1]); i ? c.lineTo(x, y) : c.moveTo(x, y); }
     c.closePath();
-    c.fillStyle = 'rgba(26,115,232,.08)'; c.fill();
+    c.fillStyle = 'rgba(39,122,255,.08)'; c.fill();
     c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,.9)'; c.stroke();
-    c.lineWidth = 1.2; c.setLineDash([5, 4]); c.strokeStyle = '#1a73e8'; c.stroke(); c.setLineDash([]);
+    c.lineWidth = 1.2; c.setLineDash([5, 4]); c.strokeStyle = '#277aff'; c.stroke(); c.setLineDash([]);
   }
   const r = selScreenBox();
   if (r) {
@@ -679,16 +735,16 @@ function drawOverlay() {
       // lasso selection: outline the selected shape itself, with marching ants
       c.beginPath();
       for (const P of shapes) { for (let i = 0; i < P.length; i += 2) { const [x, y] = toScreen(P[i], P[i + 1]); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); }
-      c.fillStyle = 'rgba(26,115,232,.06)'; c.fill();
+      c.fillStyle = 'rgba(39,122,255,.06)'; c.fill();
       c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,.95)'; c.stroke();
-      c.lineWidth = 1.5; c.strokeStyle = '#1a73e8'; c.setLineDash([6, 4]);
+      c.lineWidth = 1.5; c.strokeStyle = '#277aff'; c.setLineDash([6, 4]);
       c.lineDashOffset = -(performance.now() / 60) % 10; c.stroke(); c.setLineDash([]); c.lineDashOffset = 0;
       ovAnim = true;
     } else {
-      c.setLineDash([6, 4]); c.strokeStyle = '#1a73e8'; c.lineWidth = 1.5;
+      c.setLineDash([6, 4]); c.strokeStyle = '#277aff'; c.lineWidth = 1.5;
       c.strokeRect(r[0], r[1], r[2] - r[0], r[3] - r[1]); c.setLineDash([]);
     }
-    c.lineWidth = 1.5; c.strokeStyle = '#1a73e8';
+    c.lineWidth = 1.5; c.strokeStyle = '#277aff';
     c.fillStyle = '#fff';
     for (const [x, y] of [[r[0], r[1]], [r[2], r[1]], [r[0], r[3]], [r[2], r[3]]]) {
       c.beginPath(); c.rect(x - 5, y - 5, 10, 10); c.fill(); c.stroke();
@@ -1311,7 +1367,7 @@ $('sens').oninput = e => { sens = +e.target.value; drawCurve(); save(); };
 function drawCurve() {
   const c = $('pcurve'), x = c.getContext('2d'), r = window.devicePixelRatio || 1;
   c.width = 44 * r; c.height = 44 * r; x.setTransform(r, 0, 0, r, 0, 0);
-  x.strokeStyle = getComputedStyle(document.body).color; x.lineWidth = 1.5; x.globalAlpha = .25; x.strokeRect(2, 2, 40, 40); x.globalAlpha = 1;
+  x.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--pink').trim() || '#e548c7'; x.lineWidth = 1.5; x.globalAlpha = .25; x.strokeRect(2, 2, 40, 40); x.globalAlpha = 1;
   x.beginPath(); for (let i = 0; i <= 20; i++) { const t = i / 20; x.lineTo(2 + t * 40, 42 - curve(t) * 40); } x.stroke();
 }
 function drawPreviews() {
