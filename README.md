@@ -32,6 +32,7 @@ Foi pensado para PC com mesa digitalizadora ou display de caneta (pressão e pon
 | Zoom | roda do mouse, + e − |
 | Enquadrar o desenho, 100% | F, 0 |
 | Painel de camadas, nova camada | K ou F7, N |
+| Esconder ou mostrar todos os menus | Tab |
 
 ## Armazenamento
 

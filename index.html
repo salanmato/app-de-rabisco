@@ -70,7 +70,7 @@ button.primary:hover{background:var(--ink);opacity:.9}
 #pcurve{width:44px;height:44px}
 #sens{width:100%;accent-color:var(--ink)}
 #brushes button[aria-pressed=true]{background:var(--hover);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-@media(max-width:640px){#brushes{top:auto;bottom:76px;flex-direction:row;max-width:calc(100vw - 24px);overflow-x:auto}#brushes canvas{width:66px;height:13px}#brushes{width:auto}#blist{display:flex}#blist h2,#pfoot{display:none}}
+@media(max-width:640px){#brushes{top:auto;bottom:76px;flex-direction:row;max-width:calc(100vw - 24px);overflow-x:auto}#brushes canvas{width:66px;height:13px}#brushes{width:auto}#blist{display:flex}#blist h2,#pfoot,#brushes>header{display:none}}
 #selbar{bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;margin:0 auto;width:fit-content}
 #selbar[hidden]{display:none}
 #selbar button{gap:6px;display:flex;font-size:14px}
@@ -192,6 +192,14 @@ input[type=range]{accent-color:var(--green)}
 input[type=file]{font:14px Oxanium,sans-serif;color:var(--muted)}
 input[type=file]::file-selector-button{font:600 13px Oxanium,sans-serif;background:var(--black);color:var(--red);border:2px solid var(--red);border-radius:0;padding:6px 12px;margin-right:10px;cursor:pointer}
 input[type=file]::file-selector-button:hover{background:var(--red);color:var(--black)}
+#brushes>header{display:flex;align-items:center;justify-content:space-between;margin:-4px -6px 4px;padding:6px 6px 6px 14px;background:var(--pink);color:var(--black);font:700 15px Oxanium,sans-serif;letter-spacing:.02em;position:sticky;top:-4px;z-index:1}
+#brushes>header button:hover{background:#0003}
+#brushes>header button svg{stroke:var(--black)}
+.hb{display:flex;gap:2px}
+.bar.mini>:not(header){display:none!important}
+#brushes.mini{padding-bottom:4px;width:212px}#brushes.mini>header{margin-bottom:-4px}
+#layers.mini>header{margin-bottom:0}
+body.clean .bar:not(#picker):not(#files):not(#xdlg),body.clean #help{display:none!important}
 </style>
 </head>
 <body>
@@ -214,7 +222,7 @@ input[type=file]::file-selector-button:hover{background:var(--red);color:var(--b
 </div>
 
 <div class="bar" id="layers" aria-label="Camadas">
-  <header>Camadas<button id="ladd" title="Nova camada (N)" aria-label="Nova camada"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></header>
+  <header>Camadas<span class="hb"><button id="ladd" title="Nova camada (N)" aria-label="Nova camada"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button class="min" id="lmin" title="Minimizar" aria-label="Minimizar painel" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></span></header>
   <div id="llist"></div>
   <div id="lfoot">
     <label>Opacidade <input type="range" id="lopacity" min="0" max="100" value="100" aria-label="Opacidade da camada"><span id="lop">100%</span></label>
@@ -248,6 +256,7 @@ input[type=file]::file-selector-button:hover{background:var(--red);color:var(--b
 </div>
 
 <div class="bar" id="brushes" aria-label="Pincéis">
+  <header>Pincéis<button class="min" id="bmin" title="Minimizar" aria-label="Minimizar painel" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></header>
   <div id="blist"></div>
   <div id="pfoot">
     <div class="prow"><span>Pressão</span><span id="pval">sem pressão</span></div>
@@ -310,7 +319,7 @@ input[type=file]::file-selector-button:hover{background:var(--red);color:var(--b
     <li><span>Seletor de cor, conta-gotas</span><span>C, I ou Alt+clique</span></li>
     <li><span>Enquadrar desenho, 100%</span><span>F, 0</span></li>
     <li><span>Painel de camadas, nova camada</span><span>K ou F7, N</span></li>
-    <li><span>Camada acima, abaixo</span><span>Alt+↑, Alt+↓</span></li>
+    <li><span>Camada acima, abaixo</span><span>Alt+↑, Alt+↓</span></li><li><span>Esconder ou mostrar menus</span><span>Tab</span></li>
   </ul>
   <p>Com caneta, a pressão muda a espessura do traço e a ponta de borracha apaga. Com a seleção, arraste para mover, puxe um canto para redimensionar e clique numa cor para recolorir. Shift soma à seleção. Dê duplo clique no nome de uma camada para renomear. Quando uma caneta é detectada, o dedo passa a só mover a tela. Os desenhos ficam salvos neste navegador; o botão de pasta, embaixo, abre seus arquivos.</p>
   <button id="helpclose" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -346,7 +355,7 @@ const BRUSHES = {
 };
 let sens = 45;                               // pressure sensitivity, -100..100 (45: light/medium pressure already gives a full stroke)
 let sizes = Object.fromEntries(Object.entries(BRUSHES).map(([k, v]) => [k, v.size]).concat([['eraser', 24]]));
-let penSeen = false, spaceDown = false, showLayers = innerWidth > 640;
+let penSeen = false, spaceDown = false, showLayers = innerWidth > 640, mins = {brushes: false, layers: false};
 let cur = null, curLayer = null;
 let dirty = true, ovDirty = true;
 let hover = null;                           // last pointer position on the canvas (screen px)
@@ -392,6 +401,7 @@ let files = lsGet(IKEY), fileId = null;
   if (Array.isArray(st.recent)) recent = st.recent.filter(c => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 16);
   if (st.hideHelp) $('help').hidden = true;
   if (typeof st.showLayers === 'boolean') showLayers = st.showLayers;
+  if (st.mins && typeof st.mins === 'object') for (const k in mins) mins[k] = !!st.mins[k];
   if (!files || !Array.isArray(files.list)) {
     files = {current: null, list: []};
     const d = readDoc(old);
@@ -412,7 +422,7 @@ const curFile = () => files.list.find(f => f.id === fileId);
 let saveT = 0, savedDoc = doc, thumbT = 0;
 function saveNow() {
   clearTimeout(saveT);
-  lsSet(SKEY, {color, sizes, brush, weight: sens, recent, hideHelp: $('help').hidden, showLayers});
+  lsSet(SKEY, {color, sizes, brush, weight: sens, recent, hideHelp: $('help').hidden, showLayers, mins});
   const f = curFile(); if (!f) return;
   f.view = {x: view.x, y: view.y, s: view.s};
   if (savedDoc !== doc) {
@@ -1447,6 +1457,7 @@ addEventListener('keydown', e => {
   else if (k === 'h') setTool('hand');
   else if (k === 'l') setTool('lasso');
   else if (k === 'f7' || k === 'k') { e.preventDefault(); showLayers = !showLayers; renderLayers(); save(); }
+  else if (k === 'tab') { e.preventDefault(); document.body.classList.toggle('clean'); }
   else if (k === 'n') addLayer();
   else if (k === '[') setSize(size > 10 ? size - 2 : size - 1);
   else if (k === ']') setSize(size >= 10 ? size + 2 : size + 1);
@@ -1463,6 +1474,19 @@ addEventListener('resize', resize);
 resize();
 if (view.x === 0 && view.y === 0 && !doc.layers.some(l => l.strokes.length)) view = {x: -W / 2, y: -H / 2, s: 1};
 setColor(color); updateZoom(); afterHistory(); setBrush(brush); drawCurve(); showPressure(null);
+/* ---------- minimizable panels ---------- */
+const MIN_ICON = '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>', MAX_ICON = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+function applyMins() {
+  for (const [id, bid] of [['brushes', 'bmin'], ['layers', 'lmin']]) {
+    const m = mins[id], b = $(bid);
+    $(id).classList.toggle('mini', m);
+    b.innerHTML = m ? MAX_ICON : MIN_ICON; b.title = m ? 'Expandir' : 'Minimizar';
+    b.setAttribute('aria-label', m ? 'Expandir painel' : 'Minimizar painel'); b.setAttribute('aria-expanded', !m);
+  }
+}
+$('bmin').onclick = () => { mins.brushes = !mins.brushes; applyMins(); save(); };
+$('lmin').onclick = () => { mins.layers = !mins.layers; applyMins(); save(); };
+applyMins();
 loop();
 const tbObs = new ResizeObserver(() => { const t = $('tools').getBoundingClientRect(); document.documentElement.style.setProperty('--tb', Math.round(t.bottom + 8) + 'px'); });
 tbObs.observe($('tools'));
@@ -1698,7 +1722,6 @@ $('flist').addEventListener('focusout', e => { if (e.target.tagName === 'INPUT')
 document.title = (curFile() ? curFile().name + ' · ' : '') + 'Canvas infinito';
 showStorageWarn();
 if (!curFile().thumb && inkBounds()) scheduleThumb();
-
 }
 </script>
 </body>
