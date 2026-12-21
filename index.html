@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Oxanium:wght@300..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--yellow:#e8de28;--green:#3fff24;--red:#ff2727;--blue:#277aff;--pink:#e548c7;--black:#000000;--white:#e3eaec;--panel:#000000;--ink:#e3eaec;--muted:#9da6a9;--line:#2b2f31;--hover:#16191a;--accent:#3fff24;--paper:#ffffff}
+:root{color-scheme:light;--yellow:#e8de28;--green:#3fff24;--red:#ff2727;--blue:#277aff;--pink:#e548c7;--black:#000000;--white:#e3eaec;--panel:#ebe0df;--ink:#000000;--muted:#5e5657;--line:#c7b9b8;--hover:#dcd0cf;--accent:#3fff24;--paper:#ffffff}
 
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
@@ -137,7 +137,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 @media(max-width:640px){.size input{width:72px}#tools{gap:2px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* ---- look from the salanmato portfolio: black panels, neon section colors, Oxanium + Gruppo ---- */
+/* ---- look from the salanmato portfolio: #ebe0df panels, neon section colors, Oxanium + Gruppo ---- */
 .bar{border-radius:0;border:2px solid var(--black);box-shadow:5px 5px 0 var(--sh,var(--green))}
 button{border-radius:0;transition:transform 100ms ease-out,background 100ms}
 button:hover{background:var(--hover);transform:scale(1.06)}
@@ -161,13 +161,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--yellow);outline
 #files header{background:var(--yellow);color:var(--black)}
 #xdlg header{background:var(--red);color:var(--white)}
 #files header button:hover,#xdlg header button:hover{background:#0003}
-#blist h2{font-family:Oxanium,sans-serif;font-weight:700;color:var(--pink);text-transform:lowercase;font-size:13px}
+#blist h2{font-family:Oxanium,sans-serif;font-weight:700;color:var(--ink);text-transform:lowercase;font-size:13px}
 .lr{border-radius:0}
 .lr.on{background:var(--blue);color:var(--white)}
-.lr input,.fm input,#hex{border-radius:0;background:#0d0f10;border-color:var(--line)}
+.lr input,.fm input,#hex{border-radius:0;background:#f5eeed;border-color:var(--line)}
 #brushes button[aria-pressed=true]{background:var(--pink);color:var(--black);box-shadow:none}
 #blist canvas{background:var(--paper)}#pcurve{background:none}
-#help h1{font-family:Oxanium,sans-serif;font-weight:700;color:var(--green)}
+#help h1{font-family:Oxanium,sans-serif;font-weight:700;color:var(--ink)}
 #help p,.fnote,#fuse,#xinfo,#xmsg,.prow.small{font-family:Gruppo,sans-serif;font-size:15px;color:var(--muted)}
 .seg{border-radius:0;background:var(--hover)}
 .seg button[aria-pressed=true]{background:var(--sh);color:var(--black);box-shadow:none}
@@ -179,7 +179,7 @@ button.primary:hover{background:var(--sh,var(--green));opacity:1}
 .ptrack{border-radius:0}
 #pmeter{background:var(--pink)}
 #fusebar{background:var(--yellow)}
-#cdot{border-radius:0;border-color:var(--white);box-shadow:inset 0 0 0 2px var(--black)}
+#cdot{border-radius:0;border-color:var(--black);box-shadow:inset 0 0 0 2px var(--panel)}
 .sep{background:var(--line)}
 #zl{font-family:Oxanium,sans-serif;font-weight:700}
 #sizeval,#lop,#pval{font-family:Oxanium,sans-serif}
@@ -187,7 +187,7 @@ input[type=range]{accent-color:var(--green)}
 #layers input[type=range]{accent-color:var(--blue)}
 #brushes input[type=range]{accent-color:var(--pink)}
 .fa .danger{background:var(--red);color:var(--white)}
-#fwarn{color:var(--red);font-weight:600}
+#fwarn{color:#c41010;font-weight:600}
 @media(prefers-reduced-motion:reduce){button:hover{transform:none}}
 input[type=file]{font:14px Oxanium,sans-serif;color:var(--muted)}
 input[type=file]::file-selector-button{font:600 13px Oxanium,sans-serif;background:var(--black);color:var(--red);border:2px solid var(--red);border-radius:0;padding:6px 12px;margin-right:10px;cursor:pointer}
