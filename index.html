@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Oxanium:wght@300..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--yellow:#e8de28;--green:#3fff24;--red:#ff2727;--blue:#277aff;--pink:#e548c7;--black:#000000;--white:#e3eaec;--panel:#ebe0df;--ink:#000000;--muted:#5e5657;--line:#c7b9b8;--hover:#dcd0cf;--accent:#3fff24;--paper:#ffffff}
+:root{color-scheme:light;--yellow:#000000;--green:#000000;--red:#000000;--blue:#000000;--pink:#000000;--black:#000000;--white:#ebe0df;--panel:#ebe0df;--ink:#000000;--muted:#5e5657;--line:#c7b9b8;--hover:#dcd0cf;--accent:#000000;--paper:#ffffff}
 
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
@@ -137,12 +137,12 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 @media(max-width:640px){.size input{width:72px}#tools{gap:2px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* ---- look from the salanmato portfolio: #ebe0df panels, neon section colors, Oxanium + Gruppo ---- */
+/* ---- look from the salanmato portfolio: #ebe0df panels, black accents and shadows, Oxanium + Gruppo ---- */
 .bar{border-radius:0;border:2px solid var(--black);box-shadow:5px 5px 0 var(--sh,var(--green))}
 button{border-radius:0;transition:transform 100ms ease-out,background 100ms}
 button:hover{background:var(--hover);transform:scale(1.06)}
 button:disabled:hover{transform:none}
-button[aria-pressed=true]{background:var(--sh,var(--green));color:var(--black)}
+button[aria-pressed=true]{background:var(--sh,var(--green));color:var(--panel)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 #tools{--sh:var(--green)}
 #hist{--sh:var(--yellow)}
@@ -156,22 +156,22 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--yellow);outline
 #help{--sh:var(--green);border-radius:0;border:2px solid var(--black);box-shadow:5px 5px 0 var(--green)}
 #layers header,#files header,#xdlg header{font-family:Oxanium,sans-serif;font-weight:700;letter-spacing:.02em}
 #layers header{background:var(--blue);color:var(--white);margin:0 0 6px;padding:8px 6px 8px 14px}
-#layers header button:hover{background:#0005}
+#layers header button:hover{background:#fff3}
 #files header,#xdlg header{margin:-12px -14px 0;padding:8px 8px 8px 14px}
-#files header{background:var(--yellow);color:var(--black)}
+#files header{background:var(--yellow);color:var(--white)}
 #xdlg header{background:var(--red);color:var(--white)}
-#files header button:hover,#xdlg header button:hover{background:#0003}
+#files header button:hover,#xdlg header button:hover{background:#fff3}
 #blist h2{font-family:Oxanium,sans-serif;font-weight:700;color:var(--ink);text-transform:lowercase;font-size:13px}
 .lr{border-radius:0}
 .lr.on{background:var(--blue);color:var(--white)}
 .lr input,.fm input,#hex{border-radius:0;background:#f5eeed;border-color:var(--line)}
-#brushes button[aria-pressed=true]{background:var(--pink);color:var(--black);box-shadow:none}
+#brushes button[aria-pressed=true]{background:var(--pink);color:var(--white);box-shadow:none}
 #blist canvas{background:var(--paper)}#pcurve{background:none}
 #help h1{font-family:Oxanium,sans-serif;font-weight:700;color:var(--ink)}
 #help p,.fnote,#fuse,#xinfo,#xmsg,.prow.small{font-family:Gruppo,sans-serif;font-size:15px;color:var(--muted)}
 .seg{border-radius:0;background:var(--hover)}
-.seg button[aria-pressed=true]{background:var(--sh);color:var(--black);box-shadow:none}
-button.primary{background:var(--sh,var(--green));color:var(--black);font-family:Oxanium,sans-serif;font-weight:700;letter-spacing:.03em}
+.seg button[aria-pressed=true]{background:var(--sh);color:var(--white);box-shadow:none}
+button.primary{background:var(--sh,var(--green));color:var(--white);font-family:Oxanium,sans-serif;font-weight:700;letter-spacing:.03em}
 button.primary:hover{background:var(--sh,var(--green));opacity:1}
 .fi{border-radius:0}
 .fi.on{box-shadow:inset 0 0 0 2px var(--yellow)}
@@ -187,14 +187,14 @@ input[type=range]{accent-color:var(--green)}
 #layers input[type=range]{accent-color:var(--blue)}
 #brushes input[type=range]{accent-color:var(--pink)}
 .fa .danger{background:var(--red);color:var(--white)}
-#fwarn{color:#c41010;font-weight:600}
+#fwarn{color:var(--ink);font-weight:600}
 @media(prefers-reduced-motion:reduce){button:hover{transform:none}}
 input[type=file]{font:14px Oxanium,sans-serif;color:var(--muted)}
-input[type=file]::file-selector-button{font:600 13px Oxanium,sans-serif;background:var(--black);color:var(--red);border:2px solid var(--red);border-radius:0;padding:6px 12px;margin-right:10px;cursor:pointer}
-input[type=file]::file-selector-button:hover{background:var(--red);color:var(--black)}
-#brushes>header{display:flex;align-items:center;justify-content:space-between;margin:-4px -6px 4px;padding:6px 6px 6px 14px;background:var(--pink);color:var(--black);font:700 15px Oxanium,sans-serif;letter-spacing:.02em;position:sticky;top:-4px;z-index:1}
-#brushes>header button{width:36px;min-width:36px;height:36px;padding:0;display:grid;place-items:center;place-content:center;flex:none}#brushes>header button:hover{background:#0003}
-#brushes>header button svg{stroke:var(--black)}
+input[type=file]::file-selector-button{font:600 13px Oxanium,sans-serif;background:var(--panel);color:var(--black);border:2px solid var(--red);border-radius:0;padding:6px 12px;margin-right:10px;cursor:pointer}
+input[type=file]::file-selector-button:hover{background:var(--red);color:var(--white)}
+#brushes>header{display:flex;align-items:center;justify-content:space-between;margin:-4px -6px 4px;padding:6px 6px 6px 14px;background:var(--pink);color:var(--white);font:700 15px Oxanium,sans-serif;letter-spacing:.02em;position:sticky;top:-4px;z-index:1}
+#brushes>header button{width:36px;min-width:36px;height:36px;padding:0;display:grid;place-items:center;place-content:center;flex:none}#brushes>header button:hover{background:#fff3}
+#brushes>header button svg{stroke:var(--white)}
 .hb{display:flex;gap:2px}
 .bar.mini>:not(header){display:none!important}
 #brushes.mini{padding-bottom:4px;width:212px}#brushes.mini>header{margin-bottom:-4px}
