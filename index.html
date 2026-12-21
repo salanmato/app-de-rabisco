@@ -366,7 +366,8 @@ const ink = x => x.t === 'b' || x.t === 'g';      // 'e' = eraser stroke, 'x' = 
 let cutBase = null, cutPolys = null;              // lasso cut not yet committed: the doc before it
 const cache = new Map();                    // layer id -> {cv, c, strokes, key}
 
-let recent = ['#121416', '#e8251a', '#ff8a00', '#f5c400', '#1fa463', '#277aff', '#7b3fe4', '#ffffff'];
+const OLD_RECENT = ['#121416', '#e8251a', '#ff8a00', '#f5c400', '#1fa463', '#000000', '#7b3fe4', '#ffffff'].join();
+let recent = ['#000000', '#333333', '#555555', '#777777', '#999999', '#bbbbbb', '#ebe0df', '#ffffff'];
 let picking = false;
 
 /* ---------- persistence: settings + several drawings ("files") in localStorage ---------- */
@@ -398,7 +399,7 @@ let files = lsGet(IKEY), fileId = null;
   else if (st.size) sizes.pen = st.size;
   if (BRUSHES[st.brush]) brush = st.brush;
   if (isFinite(st.weight)) sens = st.weight;
-  if (Array.isArray(st.recent)) recent = st.recent.filter(c => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 16);
+  if (Array.isArray(st.recent) && st.recent.join() !== OLD_RECENT) recent = st.recent.filter(c => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 16);
   if (st.hideHelp) $('help').hidden = true;
   if (typeof st.showLayers === 'boolean') showLayers = st.showLayers;
   if (st.mins && typeof st.mins === 'object') for (const k in mins) mins[k] = !!st.mins[k];
@@ -727,16 +728,16 @@ function drawOverlay() {
   c.lineWidth = 1;
   if (marquee) {
     const [x0, y0] = toScreen(marquee[0], marquee[1]), [x1, y1] = toScreen(marquee[2], marquee[3]);
-    c.fillStyle = 'rgba(39,122,255,.08)'; c.fillRect(x0, y0, x1 - x0, y1 - y0);
-    c.setLineDash([5, 4]); c.strokeStyle = '#277aff'; c.strokeRect(x0 + .5, y0 + .5, x1 - x0, y1 - y0); c.setLineDash([]);
+    c.fillStyle = 'rgba(0,0,0,.06)'; c.fillRect(x0, y0, x1 - x0, y1 - y0);
+    c.setLineDash([5, 4]); c.strokeStyle = '#000000'; c.strokeRect(x0 + .5, y0 + .5, x1 - x0, y1 - y0); c.setLineDash([]);
   }
   if (lasso && lasso.p.length > 2) {
     c.beginPath();
     for (let i = 0; i < lasso.p.length; i += 2) { const [x, y] = toScreen(lasso.p[i], lasso.p[i + 1]); i ? c.lineTo(x, y) : c.moveTo(x, y); }
     c.closePath();
-    c.fillStyle = 'rgba(39,122,255,.08)'; c.fill();
+    c.fillStyle = 'rgba(0,0,0,.06)'; c.fill();
     c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,.9)'; c.stroke();
-    c.lineWidth = 1.2; c.setLineDash([5, 4]); c.strokeStyle = '#277aff'; c.stroke(); c.setLineDash([]);
+    c.lineWidth = 1.2; c.setLineDash([5, 4]); c.strokeStyle = '#000000'; c.stroke(); c.setLineDash([]);
   }
   const r = selScreenBox();
   if (r) {
@@ -745,16 +746,16 @@ function drawOverlay() {
       // lasso selection: outline the selected shape itself, with marching ants
       c.beginPath();
       for (const P of shapes) { for (let i = 0; i < P.length; i += 2) { const [x, y] = toScreen(P[i], P[i + 1]); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); }
-      c.fillStyle = 'rgba(39,122,255,.06)'; c.fill();
+      c.fillStyle = 'rgba(0,0,0,.05)'; c.fill();
       c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,.95)'; c.stroke();
-      c.lineWidth = 1.5; c.strokeStyle = '#277aff'; c.setLineDash([6, 4]);
+      c.lineWidth = 1.5; c.strokeStyle = '#000000'; c.setLineDash([6, 4]);
       c.lineDashOffset = -(performance.now() / 60) % 10; c.stroke(); c.setLineDash([]); c.lineDashOffset = 0;
       ovAnim = true;
     } else {
-      c.setLineDash([6, 4]); c.strokeStyle = '#277aff'; c.lineWidth = 1.5;
+      c.setLineDash([6, 4]); c.strokeStyle = '#000000'; c.lineWidth = 1.5;
       c.strokeRect(r[0], r[1], r[2] - r[0], r[3] - r[1]); c.setLineDash([]);
     }
-    c.lineWidth = 1.5; c.strokeStyle = '#277aff';
+    c.lineWidth = 1.5; c.strokeStyle = '#000000';
     c.fillStyle = '#fff';
     for (const [x, y] of [[r[0], r[1]], [r[2], r[1]], [r[0], r[3]], [r[2], r[3]]]) {
       c.beginPath(); c.rect(x - 5, y - 5, 10, 10); c.fill(); c.stroke();
