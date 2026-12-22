@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Oxanium:wght@300..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--yellow:#e8de28;--green:#3fff24;--red:#ff2727;--blue:#277aff;--pink:#e548c7;--black:#000000;--white:#e3eaec;--panel:#000000;--ink:#e3eaec;--muted:#9da6a9;--line:#2b2f31;--hover:#16191a;--accent:#3fff24;--paper:#ffffff}
+:root{color-scheme:light;--yellow:#000000;--green:#000000;--red:#000000;--blue:#000000;--pink:#000000;--black:#000000;--white:#ebe0df;--panel:#ebe0df;--ink:#000000;--muted:#5e5657;--line:#c7b9b8;--hover:#dcd0cf;--accent:#000000;--paper:#ffffff}
 
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
@@ -137,12 +137,12 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 @media(max-width:640px){.size input{width:72px}#tools{gap:2px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* ---- look from the salanmato portfolio: black panels, neon section colors, Oxanium + Gruppo ---- */
+/* ---- look from the salanmato portfolio: #ebe0df panels, black accents and shadows, Oxanium + Gruppo ---- */
 .bar{border-radius:0;border:2px solid var(--black);box-shadow:5px 5px 0 var(--sh,var(--green))}
 button{border-radius:0;transition:transform 100ms ease-out,background 100ms}
 button:hover{background:var(--hover);transform:scale(1.06)}
 button:disabled:hover{transform:none}
-button[aria-pressed=true]{background:var(--sh,var(--green));color:var(--black)}
+button[aria-pressed=true]{background:var(--sh,var(--green));color:var(--panel)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 #tools{--sh:var(--green)}
 #hist{--sh:var(--yellow)}
@@ -156,22 +156,22 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--yellow);outline
 #help{--sh:var(--green);border-radius:0;border:2px solid var(--black);box-shadow:5px 5px 0 var(--green)}
 #layers header,#files header,#xdlg header{font-family:Oxanium,sans-serif;font-weight:700;letter-spacing:.02em}
 #layers header{background:var(--blue);color:var(--white);margin:0 0 6px;padding:8px 6px 8px 14px}
-#layers header button:hover{background:#0005}
+#layers header button:hover{background:#fff3}
 #files header,#xdlg header{margin:-12px -14px 0;padding:8px 8px 8px 14px}
-#files header{background:var(--yellow);color:var(--black)}
+#files header{background:var(--yellow);color:var(--white)}
 #xdlg header{background:var(--red);color:var(--white)}
-#files header button:hover,#xdlg header button:hover{background:#0003}
-#blist h2{font-family:Oxanium,sans-serif;font-weight:700;color:var(--pink);text-transform:lowercase;font-size:13px}
+#files header button:hover,#xdlg header button:hover{background:#fff3}
+#blist h2{font-family:Oxanium,sans-serif;font-weight:700;color:var(--ink);text-transform:lowercase;font-size:13px}
 .lr{border-radius:0}
 .lr.on{background:var(--blue);color:var(--white)}
-.lr input,.fm input,#hex{border-radius:0;background:#0d0f10;border-color:var(--line)}
-#brushes button[aria-pressed=true]{background:var(--pink);color:var(--black);box-shadow:none}
+.lr input,.fm input,#hex{border-radius:0;background:#f5eeed;border-color:var(--line)}
+#brushes button[aria-pressed=true]{background:var(--pink);color:var(--white);box-shadow:none}
 #blist canvas{background:var(--paper)}#pcurve{background:none}
-#help h1{font-family:Oxanium,sans-serif;font-weight:700;color:var(--green)}
+#help h1{font-family:Oxanium,sans-serif;font-weight:700;color:var(--ink)}
 #help p,.fnote,#fuse,#xinfo,#xmsg,.prow.small{font-family:Gruppo,sans-serif;font-size:15px;color:var(--muted)}
 .seg{border-radius:0;background:var(--hover)}
-.seg button[aria-pressed=true]{background:var(--sh);color:var(--black);box-shadow:none}
-button.primary{background:var(--sh,var(--green));color:var(--black);font-family:Oxanium,sans-serif;font-weight:700;letter-spacing:.03em}
+.seg button[aria-pressed=true]{background:var(--sh);color:var(--white);box-shadow:none}
+button.primary{background:var(--sh,var(--green));color:var(--white);font-family:Oxanium,sans-serif;font-weight:700;letter-spacing:.03em}
 button.primary:hover{background:var(--sh,var(--green));opacity:1}
 .fi{border-radius:0}
 .fi.on{box-shadow:inset 0 0 0 2px var(--yellow)}
@@ -179,7 +179,7 @@ button.primary:hover{background:var(--sh,var(--green));opacity:1}
 .ptrack{border-radius:0}
 #pmeter{background:var(--pink)}
 #fusebar{background:var(--yellow)}
-#cdot{border-radius:0;border-color:var(--white);box-shadow:inset 0 0 0 2px var(--black)}
+#cdot{border-radius:0;border-color:var(--black);box-shadow:inset 0 0 0 2px var(--panel)}
 .sep{background:var(--line)}
 #zl{font-family:Oxanium,sans-serif;font-weight:700}
 #sizeval,#lop,#pval{font-family:Oxanium,sans-serif}
@@ -187,14 +187,14 @@ input[type=range]{accent-color:var(--green)}
 #layers input[type=range]{accent-color:var(--blue)}
 #brushes input[type=range]{accent-color:var(--pink)}
 .fa .danger{background:var(--red);color:var(--white)}
-#fwarn{color:var(--red);font-weight:600}
+#fwarn{color:var(--ink);font-weight:600}
 @media(prefers-reduced-motion:reduce){button:hover{transform:none}}
 input[type=file]{font:14px Oxanium,sans-serif;color:var(--muted)}
-input[type=file]::file-selector-button{font:600 13px Oxanium,sans-serif;background:var(--black);color:var(--red);border:2px solid var(--red);border-radius:0;padding:6px 12px;margin-right:10px;cursor:pointer}
-input[type=file]::file-selector-button:hover{background:var(--red);color:var(--black)}
-#brushes>header{display:flex;align-items:center;justify-content:space-between;margin:-4px -6px 4px;padding:6px 6px 6px 14px;background:var(--pink);color:var(--black);font:700 15px Oxanium,sans-serif;letter-spacing:.02em;position:sticky;top:-4px;z-index:1}
-#brushes>header button{width:36px;min-width:36px;height:36px;padding:0;display:grid;place-items:center;place-content:center;flex:none}#brushes>header button:hover{background:#0003}
-#brushes>header button svg{stroke:var(--black)}
+input[type=file]::file-selector-button{font:600 13px Oxanium,sans-serif;background:var(--panel);color:var(--black);border:2px solid var(--red);border-radius:0;padding:6px 12px;margin-right:10px;cursor:pointer}
+input[type=file]::file-selector-button:hover{background:var(--red);color:var(--white)}
+#brushes>header{display:flex;align-items:center;justify-content:space-between;margin:-4px -6px 4px;padding:6px 6px 6px 14px;background:var(--pink);color:var(--white);font:700 15px Oxanium,sans-serif;letter-spacing:.02em;position:sticky;top:-4px;z-index:1}
+#brushes>header button{width:36px;min-width:36px;height:36px;padding:0;display:grid;place-items:center;place-content:center;flex:none}#brushes>header button:hover{background:#fff3}
+#brushes>header button svg{stroke:var(--white)}
 .hb{display:flex;gap:2px}
 .bar.mini>:not(header){display:none!important}
 #brushes.mini{padding-bottom:4px;width:212px}#brushes.mini>header{margin-bottom:-4px}
@@ -366,7 +366,8 @@ const ink = x => x.t === 'b' || x.t === 'g';      // 'e' = eraser stroke, 'x' = 
 let cutBase = null, cutPolys = null;              // lasso cut not yet committed: the doc before it
 const cache = new Map();                    // layer id -> {cv, c, strokes, key}
 
-let recent = ['#121416', '#e8251a', '#ff8a00', '#f5c400', '#1fa463', '#277aff', '#7b3fe4', '#ffffff'];
+const OLD_RECENT = ['#121416', '#e8251a', '#ff8a00', '#f5c400', '#1fa463', '#000000', '#7b3fe4', '#ffffff'].join();
+let recent = ['#000000', '#333333', '#555555', '#777777', '#999999', '#bbbbbb', '#ebe0df', '#ffffff'];
 let picking = false;
 
 /* ---------- persistence: settings + several drawings ("files") in localStorage ---------- */
@@ -398,7 +399,7 @@ let files = lsGet(IKEY), fileId = null;
   else if (st.size) sizes.pen = st.size;
   if (BRUSHES[st.brush]) brush = st.brush;
   if (isFinite(st.weight)) sens = st.weight;
-  if (Array.isArray(st.recent)) recent = st.recent.filter(c => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 16);
+  if (Array.isArray(st.recent) && st.recent.join() !== OLD_RECENT) recent = st.recent.filter(c => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 16);
   if (st.hideHelp) $('help').hidden = true;
   if (typeof st.showLayers === 'boolean') showLayers = st.showLayers;
   if (st.mins && typeof st.mins === 'object') for (const k in mins) mins[k] = !!st.mins[k];
@@ -727,16 +728,16 @@ function drawOverlay() {
   c.lineWidth = 1;
   if (marquee) {
     const [x0, y0] = toScreen(marquee[0], marquee[1]), [x1, y1] = toScreen(marquee[2], marquee[3]);
-    c.fillStyle = 'rgba(39,122,255,.08)'; c.fillRect(x0, y0, x1 - x0, y1 - y0);
-    c.setLineDash([5, 4]); c.strokeStyle = '#277aff'; c.strokeRect(x0 + .5, y0 + .5, x1 - x0, y1 - y0); c.setLineDash([]);
+    c.fillStyle = 'rgba(0,0,0,.06)'; c.fillRect(x0, y0, x1 - x0, y1 - y0);
+    c.setLineDash([5, 4]); c.strokeStyle = '#000000'; c.strokeRect(x0 + .5, y0 + .5, x1 - x0, y1 - y0); c.setLineDash([]);
   }
   if (lasso && lasso.p.length > 2) {
     c.beginPath();
     for (let i = 0; i < lasso.p.length; i += 2) { const [x, y] = toScreen(lasso.p[i], lasso.p[i + 1]); i ? c.lineTo(x, y) : c.moveTo(x, y); }
     c.closePath();
-    c.fillStyle = 'rgba(39,122,255,.08)'; c.fill();
+    c.fillStyle = 'rgba(0,0,0,.06)'; c.fill();
     c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,.9)'; c.stroke();
-    c.lineWidth = 1.2; c.setLineDash([5, 4]); c.strokeStyle = '#277aff'; c.stroke(); c.setLineDash([]);
+    c.lineWidth = 1.2; c.setLineDash([5, 4]); c.strokeStyle = '#000000'; c.stroke(); c.setLineDash([]);
   }
   const r = selScreenBox();
   if (r) {
@@ -745,16 +746,16 @@ function drawOverlay() {
       // lasso selection: outline the selected shape itself, with marching ants
       c.beginPath();
       for (const P of shapes) { for (let i = 0; i < P.length; i += 2) { const [x, y] = toScreen(P[i], P[i + 1]); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); }
-      c.fillStyle = 'rgba(39,122,255,.06)'; c.fill();
+      c.fillStyle = 'rgba(0,0,0,.05)'; c.fill();
       c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,.95)'; c.stroke();
-      c.lineWidth = 1.5; c.strokeStyle = '#277aff'; c.setLineDash([6, 4]);
+      c.lineWidth = 1.5; c.strokeStyle = '#000000'; c.setLineDash([6, 4]);
       c.lineDashOffset = -(performance.now() / 60) % 10; c.stroke(); c.setLineDash([]); c.lineDashOffset = 0;
       ovAnim = true;
     } else {
-      c.setLineDash([6, 4]); c.strokeStyle = '#277aff'; c.lineWidth = 1.5;
+      c.setLineDash([6, 4]); c.strokeStyle = '#000000'; c.lineWidth = 1.5;
       c.strokeRect(r[0], r[1], r[2] - r[0], r[3] - r[1]); c.setLineDash([]);
     }
-    c.lineWidth = 1.5; c.strokeStyle = '#277aff';
+    c.lineWidth = 1.5; c.strokeStyle = '#000000';
     c.fillStyle = '#fff';
     for (const [x, y] of [[r[0], r[1]], [r[2], r[1]], [r[0], r[3]], [r[2], r[3]]]) {
       c.beginPath(); c.rect(x - 5, y - 5, 10, 10); c.fill(); c.stroke();
